@@ -1,0 +1,845 @@
+:root[data-theme="dark"] {
+  --sidebar: #17181b;
+  --ink: #141517;
+  --panel: #1a1b1e;
+  --raised: #232428;
+  --line: #2e3035;
+  --text: #e6e7e9;
+  --text-dim: #a0a3aa;
+  --text-faint: #6b6f76;
+  --accent: #5a8bff;
+  --accent-ink: #ffffff;
+  --accent-soft: #5a8bff1f;
+  --success: #22c55e;
+  --success-ink: #0b1a10;
+  --success-soft: #22c55e1f;
+  --clock: #22c55e;
+  --clock-soft: #22c55e1f;
+  --stage-backlog: #6b6f76;
+  --stage-progress: #f59e0b;
+  --stage-review: #a78bfa;
+  --stage-done: #22c55e;
+  --pri-low: #60a5fa;
+  --pri-medium: #f59e0b;
+  --pri-high: #f87171;
+  --date-scheduled: #7aa2ff;
+  --comment-note: #e2a09a;
+  --comment-note-line: rgba(226, 160, 154, 0.55);
+  --chart-grid: #2e3035;
+  --chart-tick: #a0a3aa;
+  --chart-tooltip-bg: #232428;
+  --backdrop: rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="light"] {
+  --sidebar: #fafafa;
+  --ink: #ffffff;
+  --panel: #ffffff;
+  --raised: #f5f5f5;
+  --line: #e5e5e5;
+  --text: #171717;
+  --text-dim: #525252;
+  --text-faint: #a3a3a3;
+  --accent: #3f76ff;
+  --accent-ink: #ffffff;
+  --accent-soft: #3f76ff14;
+  --success: #16a34a;
+  --success-ink: #ffffff;
+  --success-soft: #16a34a14;
+  --clock: #16a34a;
+  --clock-soft: #16a34a14;
+  --stage-backlog: #a3a3a3;
+  --stage-progress: #f59e0b;
+  --stage-review: #8b5cf6;
+  --stage-done: #16a34a;
+  --pri-low: #3b82f6;
+  --pri-medium: #f59e0b;
+  --pri-high: #ef4444;
+  --date-scheduled: #3f76ff;
+  --comment-note: #b8514a;
+  --comment-note-line: rgba(184, 81, 74, 0.5);
+  --chart-grid: #ededed;
+  --chart-tick: #737373;
+  --chart-tooltip-bg: #ffffff;
+  --backdrop: rgba(23, 23, 23, 0.32);
+}
+
+:root[data-theme="warm"] {
+  --sidebar: #f7efe2;
+  --ink: #f4ecdf;
+  --panel: #fdf8f0;
+  --raised: #efe4d3;
+  --line: #ddcdb6;
+  --text: #2c231a;
+  --text-dim: #6b5a48;
+  --text-faint: #9c8973;
+  --accent: #2b4fbf;
+  --accent-ink: #fffaf3;
+  --accent-soft: #2b4fbf1f;
+  --success: #1d7038;
+  --success-ink: #fffaf3;
+  --success-soft: #1d70381f;
+  --clock: #1d7038;
+  --clock-soft: #1d70381f;
+  --stage-backlog: #8a7a66;
+  --stage-progress: #a9631f;
+  --stage-review: #1d7038;
+  --stage-done: #1c8375;
+  --pri-low: #1c8375;
+  --pri-medium: #b2741a;
+  --pri-high: #bf4430;
+  --date-scheduled: #9a5a12;
+  --comment-note: #a9584a;
+  --comment-note-line: rgba(169, 88, 74, 0.5);
+  --chart-grid: #ddcdb6;
+  --chart-tick: #6b5a48;
+  --chart-tooltip-bg: #fdf8f0;
+  --backdrop: rgba(56, 42, 28, 0.38);
+}
+
+:root { accent-color: var(--accent); }
+::selection { background: var(--accent-soft); }
+
+/* A completed-state checkbox is a STATUS, not a control choice: it stays
+   green like every other "done" in the app. */
+.tfh-checkbox.checked.success { background: var(--success); border-color: var(--success); }
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  min-height: 100vh;
+  margin: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+.tfh-scrollbar-none::-webkit-scrollbar { display: none; }
+
+.tfh-display { font-family: inherit; }
+.tfh-mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; font-size: 0.95em; }
+
+button { font-family: inherit; cursor: pointer; color: inherit; }
+input, textarea, select { font-family: inherit; }
+input:focus, textarea:focus, select:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.tfh-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.tfh-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 10px; border: none;
+  background: transparent; color: var(--text-dim);
+  font-size: 14px; font-weight: 500; width: 100%; text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.tfh-nav-item:hover { background: var(--raised); color: var(--text); }
+.tfh-nav-item.active { background: var(--accent-soft); color: var(--accent); }
+
+.tfh-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--raised);
+  color: var(--text); font-size: 13px; font-weight: 500; padding: 8px 14px;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.tfh-btn:hover { border-color: var(--text-faint); transform: translateY(-1px); }
+.tfh-btn:active { transform: translateY(0); }
+.tfh-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.tfh-btn-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.tfh-btn-accent:hover { filter: brightness(1.08); }
+.tfh-btn-ghost { background: transparent; border-color: transparent; }
+.tfh-btn-ghost:hover { background: var(--raised); border-color: var(--line); }
+.tfh-btn-danger { border-color: var(--pri-high); color: var(--pri-high); background: transparent; }
+
+.tfh-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.tfh-link { cursor: pointer; }
+.tfh-link:hover { text-decoration: underline !important; }
+
+.tfh-input {
+  background: var(--raised); border: 1px solid var(--line); border-radius: 10px;
+  color: var(--text); padding: 8px 12px; font-size: 13px; width: 100%;
+}
+.tfh-input::placeholder { color: var(--text-faint); }
+.tfh-label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text-faint); font-weight: 600; margin-bottom: 6px; display: block;
+}
+
+.tfh-avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; font-size: 12px; font-weight: 700; color: #12141c;
+  flex-shrink: 0; position: relative;
+}
+
+.tfh-fade-in { animation: tfhFade 0.25s ease both; }
+@keyframes tfhFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Sidebar resize handle. Sits on the right edge, wider than the border it
+   covers so there's something to actually grab. */
+.tfh-sidebar-resizer {
+  position: absolute; top: 0; right: -3px; bottom: 0; width: 7px;
+  cursor: col-resize; z-index: 30; background: transparent;
+  transition: background 0.12s ease;
+}
+.tfh-sidebar-resizer:hover,
+.tfh-sidebar-resizer.active,
+.tfh-sidebar-resizer:focus-visible { background: var(--accent); outline: none; }
+
+/* While dragging: kill text selection across the page, and keep the resize
+   cursor even when the pointer outruns the handle. */
+body.tfh-resizing { user-select: none; cursor: col-resize; }
+body.tfh-resizing * { cursor: col-resize !important; }
+
+@media (max-width: 860px) {
+  /* The sidebar is a slide-over sheet at this width, so a resize handle
+     would be meaningless. */
+  .tfh-sidebar-resizer { display: none; }
+}
+
+.tfh-dropzone {
+  position: absolute; inset: 0; z-index: 20; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2px dashed var(--accent); border-radius: 16px;
+  background: var(--accent-soft);
+  backdrop-filter: blur(1px);
+  animation: tfhFade 0.12s ease both;
+}
+
+.tfh-project-row { position: relative; }
+.tfh-project-actions {
+  position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+  padding: 1px 2px; border-radius: 7px;
+  background: var(--raised); box-shadow: -10px 0 10px -4px var(--raised);
+  opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
+}
+.tfh-project-row:hover .tfh-project-actions,
+.tfh-project-row:focus-within .tfh-project-actions { opacity: 1; pointer-events: auto; }
+@media (hover: none) {
+  /* Touch: no hover, so the actions sit in the row as before. */
+  .tfh-project-actions { position: static; transform: none; opacity: 1; pointer-events: auto; background: none; box-shadow: none; }
+}
+
+/* Global search in the top bar. Sized to sit between the date and the
+   action buttons without crowding either. */
+.tfh-search-wrap {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--raised); border: 1px solid var(--line); border-radius: 10px;
+  padding: 6px 10px; width: 100%; min-width: 0;
+  transition: border-color 0.15s ease;
+}
+.tfh-search-wrap:focus-within { border-color: var(--accent); }
+.tfh-search-input {
+  flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+  color: var(--text); font-size: 12.5px;
+}
+.tfh-search-input::placeholder { color: var(--text-faint); }
+.tfh-search-input:focus { outline: none; }
+
+.tfh-search-result {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 7px 10px; border-radius: 8px; border: none;
+  color: var(--text); text-align: left; cursor: pointer;
+}
+
+.tfh-account-trigger {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 8px 4px 4px;
+  background: transparent; border: 1px solid transparent; border-radius: 999px;
+  color: var(--text); cursor: pointer; max-width: 220px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.tfh-account-trigger:hover { background: var(--raised); border-color: var(--line); }
+.tfh-account-trigger.open { background: var(--raised); border-color: var(--accent); }
+.tfh-account-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tfh-account-name {
+  font-size: 12.5px; font-weight: 600; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.tfh-account-item {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  padding: 8px 10px; border-radius: 8px; border: none; background: transparent;
+  color: var(--text); font-size: 12.5px; font-weight: 500;
+  text-align: left; cursor: pointer; transition: background 0.12s ease;
+}
+.tfh-account-item:hover { background: var(--raised); }
+.tfh-account-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tfh-account-item.danger { color: var(--pri-high); }
+.tfh-account-item.danger:hover { background: var(--pri-high); color: #fff; }
+
+.tfh-agenda-row { transition: background 0.12s ease; }
+.tfh-agenda-row:hover { background: var(--raised); }
+.tfh-agenda-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.tfh-checkbox {
+  width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid var(--line);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; background: var(--raised); transition: all 0.12s ease;
+}
+.tfh-checkbox.checked { background: var(--accent); border-color: var(--accent); }
+
+html.tfh-appearance-changing,
+html.tfh-appearance-changing *,
+html.tfh-appearance-changing *::before,
+html.tfh-appearance-changing *::after {
+  transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, fill 0.24s ease, stroke 0.24s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.tfh-appearance-changing, html.tfh-appearance-changing * { transition: none !important; }
+}
+
+.tfh-modal-backdrop {
+  position: fixed; inset: 0; background: var(--backdrop);
+  backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center;
+  z-index: 50; padding: 20px; animation: tfhFade 0.15s ease both;
+}
+
+.tfh-badge-dot {
+  position: absolute; top: -2px; right: -2px; width: 9px; height: 9px;
+  border-radius: 999px; background: var(--pri-high); border: 2px solid var(--panel);
+}
+
+.tfh-pulse { animation: tfhPulse 1.6s ease-in-out infinite; }
+@keyframes tfhPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+.tfh-dashboard-columns { display: flex; gap: 22px; align-items: flex-start; }
+
+.tfh-project-search {
+  display: flex; align-items: center; gap: 6px;
+  margin: 0 4px 6px; padding: 5px 8px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: var(--raised);
+  transition: border-color 0.12s ease;
+}
+.tfh-project-search:focus-within { border-color: var(--accent); }
+.tfh-project-search-input {
+  flex: 1; min-width: 0; border: none; background: none; outline: none;
+  color: var(--text); font-size: 12px; font-family: inherit; padding: 0;
+}
+.tfh-project-search-input::placeholder { color: var(--text-faint); }
+.tfh-project-search-clear {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: none; cursor: pointer; padding: 2px;
+  color: var(--text-faint); border-radius: 5px; flex-shrink: 0;
+}
+.tfh-project-search-clear:hover { color: var(--text); background: var(--panel); }
+
+.tfh-assigned-by {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-left: auto; flex-shrink: 0;
+  padding: 2px 8px 2px 3px; border-radius: 999px;
+  background: var(--raised); border: 1px solid var(--line);
+  max-width: 190px; overflow: hidden;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.tfh-agenda-row:hover .tfh-assigned-by { border-color: var(--accent); background: var(--accent-soft); }
+.tfh-assigned-by-label {
+  font-size: 9.5px; letter-spacing: 0.4px; text-transform: uppercase;
+  color: var(--text-faint); font-weight: 600; flex-shrink: 0;
+}
+.tfh-assigned-by-name {
+  font-size: 11px; font-weight: 600; color: var(--text-dim);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tfh-agenda-row:hover .tfh-assigned-by-name { color: var(--text); }
+
+.tfh-team-column .tfh-assigned-by { max-width: 132px; padding-left: 2px; }
+.tfh-team-column .tfh-assigned-by-label { display: none; }
+.tfh-team-column .tfh-assigned-by-name { font-size: 10.5px; }
+
+/* Narrow screens: the name gives way and the avatar carries it alone — the
+   row's title matters more than the attribution. */
+@media (max-width: 720px) {
+  .tfh-assigned-by-label, .tfh-assigned-by-name { display: none; }
+  .tfh-assigned-by { padding: 2px; }
+}
+
+.tfh-agenda-time {
+  min-width: 124px; width: auto; flex-shrink: 0; flex-grow: 0;
+  text-align: right; white-space: nowrap; padding-right: 2px;
+  font-size: 11.5px; margin-top: 1px; font-variant-numeric: tabular-nums;
+}
+/* The Team column is much narrower than the dashboard's own cards, so the
+   gutter there is sized down rather than eating half the row. */
+.tfh-team-column .tfh-agenda-time { min-width: 104px; width: auto; font-size: 10.5px; }
+
+/* The draggable divider between "mine" and the Team column. Same behaviour
+   as the sidebar handle, but it moves a split rather than one edge. */
+.tfh-column-resizer {
+  align-self: stretch; width: 9px; flex-shrink: 0; cursor: col-resize;
+  border-radius: 5px; background: transparent; border: none; padding: 0;
+  transition: background 0.12s ease; position: relative;
+}
+.tfh-column-resizer::after {
+  content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px;
+  width: 1px; background: var(--line);
+}
+.tfh-column-resizer:hover, .tfh-column-resizer.active,
+.tfh-column-resizer:focus-visible { background: var(--accent-soft); outline: none; }
+.tfh-column-resizer:hover::after, .tfh-column-resizer.active::after { background: var(--accent); }
+.tfh-show-mobile-only { display: none; }
+
+@media (max-width: 860px) {
+  .tfh-sidebar { position: fixed; left: 0; top: 0; bottom: 0; z-index: 40; width: 244px !important; transform: translateX(-100%); transition: transform 0.2s ease; }
+  .tfh-sidebar.open { transform: translateX(0); }
+  .tfh-board-grid { grid-auto-flow: column; grid-auto-columns: 82%; }
+  .tfh-hide-mobile { display: none !important; }
+  .tfh-show-mobile-only { display: inline-flex !important; }
+  .tfh-dashboard-columns { flex-direction: column; gap: 26px; }
+  /* Stacked: there is no split to drag, and the columns take the full
+     width regardless of the stored percentage. */
+  .tfh-column-resizer { display: none; }
+  .tfh-dashboard-columns > div { flex-basis: auto !important; }
+  .tfh-agenda-time { min-width: 96px; width: auto; }
+}
+
+/* ============================================================ */
+/* Interaction & motion layer — purposeful, not decorative:      */
+/* every animation here signals something (state changed,        */
+/* something arrived, this is now open) rather than just moving   */
+/* for its own sake. Respects prefers-reduced-motion throughout.  */
+/* ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Tactile press feedback on every button — small enough to feel
+   responsive, not bouncy. */
+.tfh-btn:active:not(:disabled) { transform: scale(0.96); }
+.tfh-btn-accent:active:not(:disabled) { transform: scale(0.96); }
+
+@keyframes tfhPopIn {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.tfh-modal-card { animation: tfhPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Checkbox toggle — a quick overshoot-and-settle on check, so
+   marking something done has a small moment of payoff. */
+@keyframes tfhCheckPop {
+  0% { transform: scale(0.7); }
+  55% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.tfh-checkbox.checked { animation: tfhCheckPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* Sliding active indicator on the sidebar, instead of an instant
+   background swap — reinforces which view you're actually in. */
+.tfh-nav-item { position: relative; overflow: hidden; }
+.tfh-nav-item::before {
+  content: ""; position: absolute; left: 0; top: 50%; height: 0; width: 3px;
+  background: var(--accent); border-radius: 0 3px 3px 0; transform: translateY(-50%);
+  transition: height 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tfh-nav-item.active::before { height: 60%; }
+
+/* Notification bell rings briefly when something new arrives,
+   rather than the badge just silently appearing. */
+@keyframes tfhRing {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-12deg); }
+  45% { transform: rotate(8deg); }
+  60% { transform: rotate(-6deg); }
+  75% { transform: rotate(3deg); }
+}
+.tfh-bell-ring { animation: tfhRing 0.55s ease-in-out both; transform-origin: top center; }
+
+/* Stat numbers get a small pop when their value changes, instead
+   of silently swapping — draws the eye to what moved. */
+/* Skeleton loading shimmer — replaces a bare spinner in list-shaped
+   content so the layout doesn't jump once data arrives. */
+/* Dragging a task card — lift and tilt slightly so the drag feels
+   physical { opacity: 0.55; transform: scale(0.98) rotate(-1deg); }
+
+/* Expanding content (subtask detail, milestone form, etc.) fades
+   and settles in rather than snapping open. */
+@keyframes tfhExpandIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.tfh-expand-in { animation: tfhExpandIn 0.18s ease both; }
+
+/* Staggered entrance for board/list items — each card a beat behind
+   the last, capped so a long list doesn't take forever to finish. */
+.tfh-stagger { animation: tfhFade 0.3s ease both; }
+.tfh-stagger:nth-child(1) { animation-delay: 0.02s; }
+.tfh-stagger:nth-child(2) { animation-delay: 0.05s; }
+.tfh-stagger:nth-child(3) { animation-delay: 0.08s; }
+.tfh-stagger:nth-child(4) { animation-delay: 0.11s; }
+.tfh-stagger:nth-child(5) { animation-delay: 0.14s; }
+.tfh-stagger:nth-child(n+6) { animation-delay: 0.16s; }
+
+/* ============================================================ */
+/* Appearance panel — theme tiles and accent swatches, after the */
+/* macOS System Settings pane.                                   */
+/* ============================================================ */
+.tfh-appearance {
+  position: absolute; right: 0; top: 44px; z-index: 30;
+  width: 318px; padding: 14px 14px 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+}
+.tfh-appearance-heading {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-faint); margin-bottom: 8px;
+}
+.tfh-appearance-themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tfh-theme-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: none; border: none; padding: 0; cursor: pointer; color: var(--text-dim);
+  font: inherit;
+}
+.tfh-theme-tile-preview {
+  display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 7px; overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.tfh-theme-tile:hover .tfh-theme-tile-preview { transform: translateY(-1px); }
+.tfh-theme-tile.active .tfh-theme-tile-preview { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--accent); }
+.tfh-theme-tile:focus-visible { outline: none; }
+.tfh-theme-tile:focus-visible .tfh-theme-tile-preview { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--accent); }
+.tfh-theme-tile-label { font-size: 11.5px; font-weight: 500; }
+.tfh-theme-tile.active .tfh-theme-tile-label { color: var(--text); font-weight: 600; }
+.tfh-appearance-hint { font-size: 11px; color: var(--text-faint); margin-top: 8px; min-height: 14px; }
+
+/* Ten presets plus custom on ONE line, as macOS draws it: 11 × 18px with
+   8px gaps is 278px, inside the panel's 290px content width. */
+.tfh-accent-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tfh-accent-swatch {
+  position: relative; width: 18px; height: 18px; border-radius: 999px; flex-shrink: 0;
+  border: none; padding: 0; cursor: pointer; background: var(--swatch);
+  /* A faint inner edge keeps pale swatches (yellow, graphite) from melting
+     into a light panel. */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+.tfh-accent-swatch:hover { transform: scale(1.12); }
+/* Selected: the macOS treatment — a ring in the colour itself, separated
+   from the swatch by a gap, and a white dot in the middle. */
+.tfh-accent-swatch.active {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 0 0 2px var(--panel), 0 0 0 4px var(--swatch);
+}
+.tfh-accent-swatch.active::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 6px; height: 6px;
+  border-radius: 999px; background: #fff; box-shadow: 0 0 1px rgba(0, 0, 0, 0.4);
+}
+.tfh-accent-swatch:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--text-dim); }
+
+/* Custom: a colour wheel until a custom colour is chosen, then that colour
+   with a thin wheel ring so it still reads as "the custom one". */
+.tfh-accent-swatch.custom {
+  background: conic-gradient(#ff3b30, #ff9500, #ffcc00, #34c759, #30b0c7, #007aff, #af52de, #ff2d55, #ff3b30);
+  display: inline-block;
+}
+.tfh-accent-swatch.custom.active {
+  background: radial-gradient(circle, var(--swatch) 0 5.5px, transparent 6px),
+              conic-gradient(#ff3b30, #ff9500, #ffcc00, #34c759, #30b0c7, #007aff, #af52de, #ff2d55, #ff3b30);
+}
+.tfh-accent-swatch.custom input[type="color"] {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+  border: none; padding: 0;
+}
+.tfh-appearance-accent-name { font-size: 12px; color: var(--text-dim); margin-top: 9px; min-height: 16px; }
+
+/* Segmented control for the tint level — one track, the selected segment
+   raised on it, the way macOS draws a small multi-way choice. */
+.tfh-segmented {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  padding: 2px; border-radius: 8px; background: var(--raised);
+  border: 1px solid var(--line);
+}
+.tfh-segment {
+  border: none; background: transparent; cursor: pointer; font: inherit;
+  font-size: 11.5px; font-weight: 500; color: var(--text-dim);
+  padding: 5px 0; border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.tfh-segment:hover { color: var(--text); }
+.tfh-segment.active {
+  background: var(--panel); color: var(--text); font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--line);
+}
+.tfh-segment:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.tfh-appearance-footer {
+  display: flex; align-items: flex-end; gap: 10px; margin-top: 12px; padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 10.5px; line-height: 1.45; color: var(--text-faint);
+}
+.tfh-appearance-footer > span { flex: 1; }
+.tfh-appearance-reset {
+  flex-shrink: 0; background: none; border: none; padding: 2px 0; cursor: pointer;
+  font: inherit; font-size: 11.5px; font-weight: 600; color: var(--accent);
+}
+.tfh-appearance-reset:hover { text-decoration: underline; }
+
+@media (max-width: 520px) {
+  .tfh-appearance { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
+}
+
+/* ---------- Milestones: the form the Chief drew, and the list ---------- */
+/* Three columns: Date | Title | Project, then Details | Link name | URL.
+   Collapses to one column on a phone without any of it being lost. */
+.tfh-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 14px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .tfh-milestone-grid { grid-template-columns: 1fr; }
+}
+.tfh-milestone-row {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+}
+.tfh-milestone-row:first-child { border-top: none; }
+.tfh-milestone-row:hover { background: var(--raised); }
+.tfh-milestone-row.past .tfh-milestone-when { opacity: 0.85; }
+.tfh-milestone-when { width: 150px; flex-shrink: 0; padding-top: 1px; }
+@media (max-width: 640px) {
+  .tfh-milestone-row { flex-wrap: wrap; gap: 6px 12px; }
+  .tfh-milestone-when { width: 100%; }
+}
+.tfh-milestone-link {
+  background: var(--accent-soft); color: var(--accent); text-decoration: none;
+  max-width: 300px; gap: 5px;
+}
+.tfh-milestone-link:hover { text-decoration: underline; }
+
+/* ---------- Completed Projects folder + drag targets ---------- */
+.tfh-completed-folder {
+  display: flex; align-items: center; gap: 2px; border-radius: 9px;
+}
+.tfh-completed-list {
+  display: flex; flex-direction: column; gap: 2px;
+  margin-left: 12px; padding-left: 6px;
+  border-left: 1px solid var(--line);
+}
+/* While a project is held, the folder it can go to is outlined, and lights
+   up when the pointer is over it — so the target is obvious before you let go. */
+.tfh-drop-target {
+  outline: 1px dashed var(--line);
+  outline-offset: -1px;
+  transition: background 0.12s ease, outline-color 0.12s ease;
+}
+.tfh-drop-target.hot {
+  outline: 2px solid var(--success);
+  background: var(--success-soft);
+}
+.tfh-sidebar-notice {
+  display: flex; align-items: center; gap: 6px;
+  margin: 4px 2px; padding: 6px 8px 6px 10px;
+  border-radius: 8px; background: var(--raised);
+  font-size: 11px; color: var(--text-dim); line-height: 1.4;
+  animation: tfhExpandIn 0.2s ease;
+}
+
+/* ---------- Task reminders (Google Calendar style rows) ---------- */
+.tfh-reminder-row {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.tfh-reminder-row .tfh-input { padding-top: 6px; padding-bottom: 6px; }
+/* The "fires at" preview always sits on its own line under the controls, so
+   the row itself never wraps and its remove button stays on the same line. */
+.tfh-reminder-row { padding: 4px 0 6px; border-bottom: 1px dashed var(--line); }
+.tfh-reminder-row:last-child { border-bottom: none; }
+.tfh-reminder-when { order: 10; flex-basis: 100%; font-size: 11.5px; padding-left: 2px; }
+
+/* ---------- Super Admin page ---------- */
+.tfh-onetime {
+  padding: 14px 16px; border-radius: 12px;
+  background: var(--accent-soft); border: 1px solid var(--accent);
+}
+.tfh-sa-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tfh-sa-table { display: flex; flex-direction: column; }
+.tfh-sa-row {
+  display: grid; grid-template-columns: minmax(160px, 2fr) 0.7fr 0.7fr 0.8fr 1.2fr 0.6fr;
+  gap: 10px; align-items: center; padding: 9px 4px; font-size: 13px;
+  border-top: 1px solid var(--line);
+}
+.tfh-sa-head { border-top: none; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-faint); }
+.tfh-sa-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 14px; }
+.tfh-sa-user {
+  display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap;
+  padding: 12px 4px; border-top: 1px solid var(--line);
+}
+.tfh-sa-user:first-child { border-top: none; }
+.tfh-sa-membership {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 4px 2px 8px; border-radius: 999px;
+  background: var(--raised); font-size: 11.5px; color: var(--text-dim);
+}
+.tfh-sa-membership select, .tfh-sa-add {
+  background: transparent; border: none; color: var(--text); font: inherit; font-size: 11.5px; cursor: pointer;
+}
+.tfh-sa-add { padding: 2px 8px; border: 1px dashed var(--line); border-radius: 999px; color: var(--accent); }
+@media (max-width: 760px) {
+  .tfh-sa-row { grid-template-columns: 1fr 1fr; }
+  .tfh-sa-head { display: none; }
+  .tfh-sa-form, .tfh-sa-stats { grid-template-columns: 1fr; }
+}
+
+/* ---------- Gantt chart ---------- */
+.tfh-gantt {
+  position: relative; padding: 0; overflow: auto;
+  max-height: calc(100vh - 270px); min-height: 220px;
+}
+.tfh-gantt-row { display: flex; min-width: max-content; position: relative; }
+.tfh-gantt-label {
+  flex: 0 0 280px; width: 280px; position: sticky; left: 0; z-index: 2;
+  display: flex; align-items: center; gap: 6px; padding: 0 10px;
+  background: var(--panel); border-right: 1px solid var(--line);
+  min-width: 0;
+}
+.tfh-gantt-track { position: relative; flex: 0 0 auto; }
+.tfh-gantt-row.project .tfh-gantt-label, .tfh-gantt-row.project .tfh-gantt-track { height: 38px; }
+.tfh-gantt-row.task .tfh-gantt-label, .tfh-gantt-row.task .tfh-gantt-track { height: 28px; }
+.tfh-gantt-row.project { border-top: 1px solid var(--line); }
+.tfh-gantt-row.project:first-child { border-top: none; }
+.tfh-gantt-row:hover .tfh-gantt-label { background: var(--raised); }
+
+.tfh-gantt-head { position: sticky; top: 0; z-index: 4; border-bottom: 1px solid var(--line); }
+.tfh-gantt-head .tfh-gantt-track { background: var(--panel); }
+.tfh-gantt-corner {
+  z-index: 5; height: 46px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px;
+  text-transform: uppercase; color: var(--text-faint);
+}
+.tfh-gantt-month {
+  position: absolute; top: 0; height: 22px; padding: 4px 6px; white-space: nowrap;
+  font-size: 11.5px; font-weight: 700; color: var(--text); border-left: 1px solid var(--line);
+}
+.tfh-gantt-tick {
+  position: absolute; top: 22px; height: 24px; padding-top: 4px; text-align: center;
+  font-size: 10.5px; color: var(--text-faint); white-space: nowrap; transform: translateX(0);
+}
+.tfh-gantt-tick span { display: block; font-size: 8.5px; line-height: 1; opacity: 0.8; }
+.tfh-gantt-tick.weekend { color: var(--text-faint); opacity: 0.6; }
+.tfh-gantt-tick.is-today { color: var(--pri-high); font-weight: 700; opacity: 1; }
+
+.tfh-gantt-body { position: relative; }
+.tfh-gantt-gridlayer { position: absolute; top: 0; bottom: 0; left: 280px; pointer-events: none; z-index: 0; }
+.tfh-gantt-weekend { position: absolute; top: 0; bottom: 0; background: var(--raised); opacity: 0.55; }
+.tfh-gantt-monthline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.tfh-gantt-today { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--pri-high); opacity: 0.8; }
+.tfh-gantt-row .tfh-gantt-track { z-index: 1; }
+
+.tfh-gantt-toggle, .tfh-gantt-name, .tfh-gantt-taskname {
+  background: none; border: none; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: left;
+}
+.tfh-gantt-toggle { display: inline-flex; color: var(--text-faint); padding: 3px; border-radius: 5px; }
+.tfh-gantt-toggle:hover { background: var(--raised); color: var(--text); }
+.tfh-gantt-dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+.tfh-gantt-name { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tfh-gantt-count { font-size: 10.5px; color: var(--text-faint); flex-shrink: 0; }
+.tfh-gantt-taskname {
+  flex: 1; min-width: 0; padding-left: 30px; font-size: 12px; color: var(--text-dim);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tfh-gantt-taskname:hover { color: var(--accent); text-decoration: underline; }
+.tfh-gantt-people { display: inline-flex; flex-shrink: 0; }
+.tfh-gantt-people > * + * { margin-left: -5px; }
+
+/* Project bar: the whole span is a soft accent, % done is the solid fill. */
+.tfh-gantt-bar {
+  position: absolute; top: 10px; height: 18px; border-radius: 6px; overflow: hidden;
+  background: var(--accent-soft); border: 1px solid var(--accent);
+}
+.tfh-gantt-fill { height: 100%; background: var(--accent); opacity: 0.85; }
+.tfh-gantt-bar.complete { background: var(--success-soft); border-color: var(--success); }
+.tfh-gantt-bar.complete .tfh-gantt-fill { background: var(--success); }
+.tfh-gantt-bar.open-ended { border-right-style: dashed; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.tfh-gantt-overrun {
+  position: absolute; top: 13px; height: 12px; border-radius: 0 6px 6px 0;
+  background: repeating-linear-gradient(45deg, var(--pri-high) 0 4px, transparent 4px 8px);
+  border: 1px solid var(--pri-high); opacity: 0.75;
+}
+.tfh-gantt-barlabel, .tfh-gantt-tasklabel {
+  position: absolute; white-space: nowrap; pointer-events: none; font-size: 11px; color: var(--text-dim);
+}
+.tfh-gantt-barlabel { top: 11px; font-weight: 600; }
+.tfh-gantt-tasklabel { top: 7px; font-size: 10.5px; color: var(--text-faint); max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.tfh-gantt-diamond {
+  position: absolute; top: 12px; width: 13px; height: 13px; margin-left: -6.5px;
+  transform: rotate(45deg); background: var(--panel); border: 2px solid var(--accent); z-index: 2;
+}
+.tfh-gantt-diamond.reached { background: var(--accent); }
+
+/* Activities: a block on the day it's due; a tail for days it ran late. */
+.tfh-gantt-task {
+  position: absolute; top: 7px; height: 14px; border-radius: 4px; border: none; padding: 0; cursor: pointer;
+  background: var(--stage-progress);
+}
+.tfh-gantt-task:hover, .tfh-gantt-task:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.tfh-gantt-task.done { background: var(--success); }
+.tfh-gantt-task.late-done { background: var(--success); }
+.tfh-gantt-task.overdue { background: var(--pri-high); }
+.tfh-gantt-tail { position: absolute; top: 12px; height: 4px; border-radius: 0 3px 3px 0; }
+.tfh-gantt-tail.late-done { background: var(--pri-medium); }
+.tfh-gantt-tail.overdue { background: repeating-linear-gradient(90deg, var(--pri-high) 0 4px, transparent 4px 7px); }
+
+.tfh-gantt-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 11.5px; color: var(--text-dim); }
+.tfh-gantt-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.tfh-gantt-key { display: inline-block; width: 16px; height: 9px; border-radius: 3px; }
+.tfh-gantt-key.bar { background: linear-gradient(90deg, var(--accent) 55%, var(--accent-soft) 55%); border: 1px solid var(--accent); }
+.tfh-gantt-key.overrun { background: repeating-linear-gradient(45deg, var(--pri-high) 0 3px, transparent 3px 6px); border: 1px solid var(--pri-high); }
+.tfh-gantt-key.diamond { width: 9px; height: 9px; transform: rotate(45deg); border: 2px solid var(--accent); border-radius: 0; }
+.tfh-gantt-key.open { background: var(--stage-progress); }
+.tfh-gantt-key.done { background: var(--success); }
+.tfh-gantt-key.late { background: linear-gradient(90deg, var(--success) 45%, var(--pri-medium) 45%); }
+.tfh-gantt-key.overdue { background: var(--pri-high); }
+.tfh-gantt-key.todayline { width: 2px; height: 12px; background: var(--pri-high); border-radius: 0; }
+
+@media (max-width: 760px) {
+  .tfh-gantt-label { flex-basis: 170px; width: 170px; }
+  .tfh-gantt-gridlayer { left: 170px; }
+}
+
+/* ---------- Reminder label: "(Reminder from dd/mm/yyyy)" ---------- */
+.tfh-reminder-tag {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap;
+  color: var(--pri-high);
+  vertical-align: 1px;
+}
+.tfh-reminder-tag.pending { opacity: 0.75; font-style: italic; }
+.tfh-reminder-tag button {
+  display: inline-flex; padding: 1px; border: 0; border-radius: 4px;
+  background: transparent; color: inherit; cursor: pointer;
+}
+.tfh-reminder-tag button:hover { background: var(--raised); }
+/* In the dialog the label sits inside the right edge of the title box. */
+.tfh-title-wrap { position: relative; }
+.tfh-title-wrap .tfh-reminder-tag {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  padding: 3px 7px; border-radius: 6px;
+  background: var(--panel); border: 1px solid var(--pri-high);
+}
+.tfh-title-wrap:has(.tfh-reminder-tag) .tfh-input { padding-right: 205px; }
+@media (max-width: 640px) {
+  .tfh-title-wrap .tfh-reminder-tag { position: static; transform: none; margin-top: 6px; }
+  .tfh-title-wrap:has(.tfh-reminder-tag) .tfh-input { padding-right: 12px; }
+}

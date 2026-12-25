@@ -1,0 +1,4 @@
+/* Tailwind utilities for the newer components. No @tailwind base:
+   preflight is disabled (see tailwind.config.js). */
+@tailwind components;
+@tailwind utilities;
