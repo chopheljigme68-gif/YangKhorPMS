@@ -867,7 +867,7 @@ ALTER TABLE projects ADD COLUMN IF NOT EXISTS folder_id UUID REFERENCES project_
 ALTER TABLE workspace_members DROP CONSTRAINT IF EXISTS workspace_members_role_check;
 UPDATE workspace_members SET role = 'pm' WHERE role = 'lead';
 ALTER TABLE workspace_members ADD CONSTRAINT workspace_members_role_check
-  CHECK (role IN ('admin', 'executive', 'pm', 'ba', 'accounts', 'member'));
+  CHECK (role IN ('admin', 'executive', 'pm', 'ba', 'accounts', 'member', 'procurement'));
 
 /* ---------------- task workflow ---------------- */
 -- To Do -> In Progress -> Completed, with Blocked and On Hold (Appendix A.1).
